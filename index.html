@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <title>Abigail Ferreira, Content Creator Portfolio</title>
+    <meta
+      name="description"
+      content="Abi is a tech content creator and observability engineer in Winnipeg. She runs @devanddesigns, making tech feel less intimidating through coding tips and educational Reels."
+    />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Abigail Ferreira, Content Creator Portfolio" />
+    <meta
+      property="og:description"
+      content="Tech content creator and observability engineer in Winnipeg. Brand collabs, UGC projects, and creative partnerships."
+    />
+    <meta property="og:image" content="/assets/tech-pic-5.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;600&family=Inter:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    />
+  </head>
+  <body>
+    <!--
+      Hidden static copy of the contact form so Netlify detects it at deploy time.
+      The live form is rendered by React (see src/sections/Contact.tsx).
+    -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="brand" />
+      <input type="text" name="budget" />
+      <textarea name="message"></textarea>
+    </form>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

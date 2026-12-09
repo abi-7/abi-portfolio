@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -f public/favicon.svg)",
+      "Bash(npm run *)"
+    ]
+  }
+}

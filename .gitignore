@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output (Netlify rebuilds this)
+dist/
+
+# Raw source media — originals exceed GitHub's 100MB file limit.
+# The build only needs the converted files in public/assets/ (committed).
+# Keep these locally to re-run `npm run media`.
+assets/
+
+# Logs / env / editor
+*.log
+.env
+.env.*
+.DS_Store
+.vscode/
