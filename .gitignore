@@ -7,7 +7,9 @@ dist/
 # Raw source media — originals exceed GitHub's 100MB file limit.
 # The build only needs the converted files in public/assets/ (committed).
 # Keep these locally to re-run `npm run media`.
-assets/
+# NOTE: leading slash anchors this to the ROOT assets/ only, so it does
+# NOT match public/assets/ (which must be committed for the build).
+/assets/
 
 # Logs / env / editor
 *.log
