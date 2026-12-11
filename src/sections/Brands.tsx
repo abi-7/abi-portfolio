@@ -227,14 +227,14 @@ export function Brands() {
           <ImageTile src={img.codedexCarousel2} alt="Codédex carousel: 4 Data Science Projects" label="Carousel.jpg" />
         </motion.div>
 
-        <motion.div style={{ flex: "0 0 290px", textAlign: "center" }} {...riseProps}>
+        <motion.div className="codedex-phone" {...riseProps}>
           <PhoneVideo src={video.codedexMain.src} poster={video.codedexMain.poster} label="Play Codédex video" width={280} />
           <div className="ui" style={{ fontSize: 17, marginTop: 12 }}>
             120K+ Views
           </div>
         </motion.div>
 
-        <motion.div style={{ flex: "1 1 380px" }} {...riseProps}>
+        <motion.div className="codedex-text" style={{ flex: "1 1 380px" }} {...riseProps}>
           <h2 className="hj" style={{ fontSize: "clamp(56px, 9vw, 128px)" }}>
             Codédex
           </h2>

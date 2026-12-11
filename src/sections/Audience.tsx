@@ -29,28 +29,27 @@ const topRow = (
 function GlassCard({ title, delay, children }: { title: string; delay: number; children: ReactNode }) {
   return (
     <motion.div
-      style={{ display: "flex", minHeight: 460 }}
+      className="audience-card"
       initial={{ opacity: 0, x: -40 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={viewportOnce}
       transition={{ ...spring, delay }}
     >
       <div
-        className="glass"
+        className="glass audience-card-glass"
         style={{
           flex: 1,
           display: "flex",
           flexDirection: "column",
           borderRadius: 16,
-          padding: 16,
           boxShadow: "0 10px 30px rgba(0,0,0,.15)",
         }}
       >
         {topRow}
-        <h3 className="hj" style={{ margin: "8px 0 14px", fontSize: 40 }}>
+        <h3 className="hj audience-card-title">
           {title}
         </h3>
-        <div className="card" style={{ flex: 1, padding: 18, fontSize: 16, lineHeight: 1.6, borderRadius: 12, position: "relative" }}>
+        <div className="card audience-card-body">
           {children}
           <button
             type="button"
@@ -92,10 +91,9 @@ const photoStyle = (rotate: number): CSSProperties => ({
 export function Audience() {
   return (
     <section
+      className="audience"
       style={{
         position: "relative",
-        minHeight: 900,
-        padding: "56px 24px 80px",
         overflow: "hidden",
         display: "flex",
         flexDirection: "column",
@@ -167,6 +165,7 @@ export function Audience() {
         <div
           style={{
             flex: "1 1 600px",
+            minWidth: 0,
             maxWidth: 820,
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",

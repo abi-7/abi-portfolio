@@ -249,15 +249,116 @@ video {
   height: 420px;
 }
 @media (max-width: 760px) {
+  /* 420 × 0.6 = 252. scale() only accepts a plain number (no px/vw math),
+     so keep these two values in step. */
   .audience-folder {
-    flex-basis: min(420px, 86vw);
-    width: min(420px, 86vw);
-    height: min(420px, 86vw);
+    flex-basis: 252px;
+    width: 252px;
+    height: 252px;
   }
   .audience-folder-inner {
-    transform: scale(calc(min(420px, 86vw) / 420));
+    transform: scale(0.6);
     transform-origin: top left;
   }
+}
+
+.audience {
+  min-height: 900px;
+  padding: 56px 24px 80px;
+}
+.audience-card {
+  display: flex;
+  min-height: 460px;
+}
+.audience-card-glass {
+  padding: 16px;
+}
+.audience-card-title {
+  margin: 8px 0 14px;
+  font-size: 40px;
+}
+.audience-card-body {
+  position: relative;
+  flex: 1;
+  padding: 18px;
+  font-size: 16px;
+  line-height: 1.6;
+  border-radius: 12px;
+}
+@media (max-width: 760px) {
+  .audience {
+    min-height: 0;
+    padding-bottom: 56px;
+  }
+  .audience-card {
+    min-height: 0;
+  }
+  .audience-card-glass {
+    padding: 12px;
+  }
+  .audience-card-title {
+    margin: 4px 0 10px;
+    font-size: 28px;
+  }
+  /* Bottom padding keeps the text clear of the scroll-to-top button */
+  .audience-card-body {
+    padding: 14px 14px 58px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* ============================================================
+   Brands: on mobile the Codédex text comes before its videos,
+   and the phone is centered on its own row
+   ============================================================ */
+.codedex-phone {
+  flex: 0 0 290px;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .codedex-text {
+    order: -1;
+  }
+  .codedex-phone {
+    flex-basis: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ============================================================
+   Rate card buttons
+   ============================================================ */
+/* Sized with cqi (% of the card's inner width), so the buttons shrink with
+   the card itself, then wrap if they still don't fit on one line. */
+.rate-actions {
+  container-type: inline-size;
+  margin-bottom: 14px;
+}
+.rate-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(6px, 2.6cqi, 8px);
+}
+.rate-btn {
+  max-width: 100%;
+  padding: 8px clamp(8px, 4cqi, 12px);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: clamp(11px, 4.4cqi, 13px);
+  white-space: nowrap;
+}
+.rate-btn.pill {
+  padding-inline: clamp(9px, 4.6cqi, 14px);
+}
+.rate-btn-light {
+  background: var(--blue-pale);
+  color: var(--ink);
 }
 
 /* ============================================================

@@ -9,18 +9,6 @@ export type Rate = {
   photos: { src: string; alt: string }[];
 };
 
-const lightBtn = {
-  padding: "8px 12px",
-  borderRadius: 999,
-  background: "var(--blue-pale)",
-  border: 0,
-  cursor: "pointer",
-  fontFamily: "inherit",
-  fontSize: 13,
-  color: "var(--ink)",
-  whiteSpace: "nowrap",
-} as const;
-
 // Browser-style window control dots (minimize / close).
 const dotStyle = {
   width: 26,
@@ -55,19 +43,21 @@ export function RateCard({ title, description, usage, photos }: Rate) {
       <p style={{ margin: "0 0 14px", fontSize: 16, lineHeight: 1.45 }}>{description}</p>
       <div style={{ color: "var(--blue)", fontWeight: 600, fontSize: 14, marginBottom: 16 }}>{usage}</div>
 
-      <div style={{ display: "flex", gap: 8, flexWrap: "nowrap", marginBottom: 14 }}>
-        <button type="button" onClick={toContact} className="pill" style={{ padding: "8px 14px", border: 0, cursor: "pointer", fontSize: 13, whiteSpace: "nowrap" }}>
-          Directions
-        </button>
-        <button type="button" onClick={toContact} style={lightBtn}>
-          Call
-        </button>
-        <button type="button" onClick={toContact} style={lightBtn}>
-          Saved
-        </button>
-        <button type="button" onClick={toContact} style={lightBtn}>
-          Share
-        </button>
+      <div className="rate-actions">
+        <div className="rate-actions-row">
+          <button type="button" onClick={toContact} className="pill rate-btn">
+            Directions
+          </button>
+          <button type="button" onClick={toContact} className="rate-btn rate-btn-light">
+            Call
+          </button>
+          <button type="button" onClick={toContact} className="rate-btn rate-btn-light">
+            Saved
+          </button>
+          <button type="button" onClick={toContact} className="rate-btn rate-btn-light">
+            Share
+          </button>
+        </div>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: "auto" }}>
